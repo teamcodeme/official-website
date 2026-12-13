@@ -4,12 +4,12 @@ import { Menu, X, ArrowRight } from "lucide-react";
 import logo from "@/assets/logo-teamcodeme.png";
 
 const links = [
-  { href: "#home", label: "Home" },
-  { href: "#services", label: "Services" },
-  { href: "#packages", label: "Packages" },
-  { href: "#projects", label: "Products" },
-  { href: "#about", label: "About" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#home", label: "Home" },
+  { href: "/#services", label: "Services" },
+  { href: "/#packages", label: "Packages" },
+  { href: "/#projects", label: "Products" },
+  { href: "/#about", label: "About" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function Navbar() {
@@ -38,7 +38,7 @@ export function Navbar() {
             scrolled ? "glass-strong shadow-elevated" : "bg-transparent"
           }`}
         >
-          <a href="#home" className="flex items-center gap-2">
+          <a href="/#home" className="flex items-center gap-2">
             <img src={logo} alt="Team CodeMe logo" className="h-9 w-9 rounded-lg object-cover" />
             <span className="font-display text-lg font-bold tracking-tight">
               Team<span className="text-gradient-brand">CodeMe</span>
@@ -60,7 +60,7 @@ export function Navbar() {
 
           <div className="hidden lg:block">
             <a
-              href="#contact"
+              href="/#contact"
               className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-cyan to-brand-green px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-glow-blue transition-transform hover:scale-105"
               style={{ boxShadow: "var(--shadow-glow-blue)" }}
             >
@@ -100,7 +100,7 @@ export function Navbar() {
                 ))}
                 <li className="mt-2">
                   <a
-                    href="#contact"
+                    href="/#contact"
                     onClick={() => setOpen(false)}
                     className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-cyan to-brand-green px-5 py-3 text-sm font-semibold text-primary-foreground"
                   >

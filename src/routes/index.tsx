@@ -36,7 +36,7 @@ export const Route = createFileRoute("/")({
           "@type": "Organization",
           name: "Team CodeMe",
           url: SITE_URL,
-          logo: `${SITE_URL}/og-image.jpg`,
+          logo: `${SITE_URL}/icon-512.png`,
           email: "teamcodeme.lk@gmail.com",
           founder: [
             { "@type": "Person", name: "Mahdiya S" },

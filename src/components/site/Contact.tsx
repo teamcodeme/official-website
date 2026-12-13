@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { addDoc, collection, serverTimestamp } from "firebase/firestore";
@@ -8,17 +8,31 @@ import { Mail, Phone, MapPin, Send, CheckCircle2 } from "lucide-react";
 import { SectionHeader } from "./Section";
 import { contactDetails } from "@/data/contact";
 import { db } from "@/lib/firebase";
+import { isValidPhoneNumber, parsePhoneNumberFromString } from "libphonenumber-js/min";
+import type { CountryCode } from "libphonenumber-js/min";
+import { PhoneInput } from "./shared/PhoneInput";
+import { DEFAULT_COUNTRY } from "./shared/countries";
 
-const schema = z.object({
-  name: z.string().trim().min(2, "Please enter your name").max(80),
-  email: z.string().trim().email("Enter a valid email").max(160),
-  phone: z.string().trim().min(6, "Enter a valid phone").max(30),
-  business: z.string().trim().max(120).optional().or(z.literal("")),
-  service: z.string().min(1, "Select a service"),
-  budget: z.string().optional().or(z.literal("")),
-  message: z.string().trim().min(10, "Tell us a bit more").max(1000),
-  website: z.string().optional(),
-});
+const schema = z
+  .object({
+    name: z.string().trim().min(2, "Please enter your name").max(80),
+    email: z.string().trim().email("Enter a valid email").max(160),
+    phone: z.string().trim().min(1, "Enter your phone number").max(30),
+    phoneCountry: z.string().length(2),
+    business: z.string().trim().max(120).optional().or(z.literal("")),
+    service: z.string().min(1, "Select a service"),
+    message: z.string().trim().min(10, "Tell us a bit more").max(1000),
+    website: z.string().optional(),
+  })
+  .superRefine((v, ctx) => {
+    if (v.phone && !isValidPhoneNumber(v.phone, v.phoneCountry as CountryCode)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["phone"],
+        message: "Enter a valid phone number for the selected country",
+      });
+    }
+  });
 
 type FormValues = z.infer<typeof schema>;
 
@@ -36,8 +50,6 @@ const services = [
   "Not sure yet",
 ];
 
-const budgets = ["Under $1,000", "$1,000 – $5,000", "$5,000 – $15,000", "$15,000+"];
-
 export function Contact() {
   const [sent, setSent] = useState(false);
   const [submitError, setSubmitError] = useState("");
@@ -46,7 +58,11 @@ export function Contact() {
     handleSubmit,
     formState: { errors, isSubmitting },
     reset,
-  } = useForm<FormValues>({ resolver: zodResolver(schema) });
+    control,
+  } = useForm<FormValues>({
+    resolver: zodResolver(schema),
+    defaultValues: { phone: "", phoneCountry: DEFAULT_COUNTRY },
+  });
 
   const onSubmit = async (data: FormValues) => {
     setSent(false);
@@ -60,10 +76,12 @@ export function Contact() {
       await addDoc(collection(db, "inquiries"), {
         name: data.name.trim(),
         email: data.email.trim(),
-        phone: data.phone.trim(),
+        phone:
+          parsePhoneNumberFromString(data.phone, data.phoneCountry as CountryCode)?.number ??
+          data.phone.trim(),
+        phoneCountry: data.phoneCountry,
         businessName: data.business?.trim() || "",
         serviceNeeded: data.service,
-        budgetRange: data.budget || "",
         message: data.message.trim(),
         source: "Team CodeMe Landing Page",
         status: "new",
@@ -71,7 +89,7 @@ export function Contact() {
       });
 
       setSent(true);
-      reset();
+      reset({ phone: "", phoneCountry: data.phoneCountry });
       setTimeout(() => setSent(false), 5000);
     } catch (error) {
       console.error("Failed to submit inquiry", error);
@@ -84,7 +102,11 @@ export function Contact() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeader
           eyebrow="Get in touch"
-          title={<>Request a <span className="text-gradient-brand">free consultation</span></>}
+          title={
+            <>
+              Request a <span className="text-gradient-brand">free consultation</span>
+            </>
+          }
           description="Tell us about your project. We'll respond within one business day with ideas and next steps."
         />
 
@@ -158,11 +180,7 @@ export function Contact() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label="Name" error={errors.name?.message}>
-                <input
-                  {...register("name")}
-                  className="form-input"
-                  placeholder="Jane Doe"
-                />
+                <input {...register("name")} className="form-input" placeholder="Jane Doe" />
               </Field>
               <Field label="Email" error={errors.email?.message}>
                 <input
@@ -173,31 +191,42 @@ export function Contact() {
                 />
               </Field>
               <Field label="Phone / WhatsApp" error={errors.phone?.message}>
-                <input
-                  {...register("phone")}
-                  className="form-input"
-                  placeholder="+94 ..."
+                <Controller
+                  control={control}
+                  name="phoneCountry"
+                  render={({ field: country }) => (
+                    <Controller
+                      control={control}
+                      name="phone"
+                      render={({ field: phone }) => (
+                        <PhoneInput
+                          country={country.value as CountryCode}
+                          number={phone.value}
+                          onCountryChange={country.onChange}
+                          onNumberChange={phone.onChange}
+                          onBlur={phone.onBlur}
+                          invalid={!!errors.phone}
+                        />
+                      )}
+                    />
+                  )}
                 />
               </Field>
               <Field label="Business name" error={errors.business?.message}>
-                <input
-                  {...register("business")}
-                  className="form-input"
-                  placeholder="Optional"
-                />
+                <input {...register("business")} className="form-input" placeholder="Optional" />
               </Field>
-              <Field label="Service needed" error={errors.service?.message}>
-                <select {...register("service")} className="form-input" defaultValue="">
-                  <option value="" disabled>Choose a service</option>
-                  {services.map((s) => <option key={s}>{s}</option>)}
-                </select>
-              </Field>
-              <Field label="Budget range" error={errors.budget?.message}>
-                <select {...register("budget")} className="form-input" defaultValue="">
-                  <option value="" disabled>Select a range</option>
-                  {budgets.map((b) => <option key={b}>{b}</option>)}
-                </select>
-              </Field>
+              <div className="sm:col-span-2">
+                <Field label="Service needed" error={errors.service?.message}>
+                  <select {...register("service")} className="form-input" defaultValue="">
+                    <option value="" disabled>
+                      Choose a service
+                    </option>
+                    {services.map((s) => (
+                      <option key={s}>{s}</option>
+                    ))}
+                  </select>
+                </Field>
+              </div>
               <div className="sm:col-span-2">
                 <Field label="Message" error={errors.message?.message}>
                   <textarea

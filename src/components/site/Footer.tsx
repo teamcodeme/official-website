@@ -1,21 +1,26 @@
-import { AtSign, Code2, Globe, MessageCircle, Share2 } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { AtSign, Music2, MessageCircle, Share2 } from "lucide-react";
 import logo from "@/assets/logo-teamcodeme.png";
 import { contactDetails, socialLinks } from "@/data/contact";
+import { services } from "@/data/services";
+import { products } from "@/data/products";
+import { GitHubIcon, LinkedInIcon } from "./shared/BrandIcons";
 
 const footerSocials = [
-  { icon: Globe, label: "LinkedIn", href: socialLinks.linkedin },
+  { icon: LinkedInIcon, label: "LinkedIn", href: socialLinks.linkedin },
+  { icon: GitHubIcon, label: "GitHub", href: socialLinks.github },
   { icon: AtSign, label: "Instagram", href: socialLinks.instagram },
   { icon: MessageCircle, label: "WhatsApp", href: socialLinks.whatsapp },
   { icon: Share2, label: "Facebook", href: socialLinks.facebook },
-  { icon: Code2, label: "TikTok", href: socialLinks.tiktok },
+  { icon: Music2, label: "TikTok", href: socialLinks.tiktok },
 ];
 
 export function Footer() {
   return (
     <footer className="relative border-t border-border pt-16">
       <div className="mx-auto max-w-7xl px-4 pb-10 sm:px-6">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
-          <div className="md:col-span-2">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="sm:col-span-2">
             <div className="flex items-center gap-2">
               <img src={logo} alt="Team CodeMe" className="h-9 w-9 rounded-lg object-cover" />
               <span className="font-display text-lg font-bold">
@@ -45,19 +50,32 @@ export function Footer() {
           <div>
             <h4 className="font-display text-sm font-semibold">Services</h4>
             <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-              {[
-                "Website Development",
-                "Web Applications",
-                "Custom Business Software",
-                "Automation & AI",
-                "E-commerce",
-                "SEO & Marketing",
-                "Maintenance & Support",
-              ].map((l) => (
-                <li key={l}>
-                  <a href="#services" className="hover:text-foreground">
-                    {l}
-                  </a>
+              {services.map((sv) => (
+                <li key={sv.slug}>
+                  <Link
+                    to="/services/$slug"
+                    params={{ slug: sv.slug }}
+                    className="hover:text-foreground"
+                  >
+                    {sv.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-display text-sm font-semibold">Products</h4>
+            <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
+              {products.map((pr) => (
+                <li key={pr.slug}>
+                  <Link
+                    to="/products/$slug"
+                    params={{ slug: pr.slug }}
+                    className="hover:text-foreground"
+                  >
+                    {pr.name}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -67,14 +85,14 @@ export function Footer() {
             <h4 className="font-display text-sm font-semibold">Quick links</h4>
             <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
               {[
-                ["Home", "#home"],
-                ["Services", "#services"],
-                ["Packages", "#packages"],
-                ["Products", "#projects"],
-                ["Team", "#team"],
-                ["Process", "#process"],
-                ["About", "#about"],
-                ["Contact", "#contact"],
+                ["Home", "/#home"],
+                ["Services", "/#services"],
+                ["Packages", "/#packages"],
+                ["Products", "/#projects"],
+                ["Team", "/#team"],
+                ["Process", "/#process"],
+                ["About", "/#about"],
+                ["Contact", "/#contact"],
               ].map(([l, h]) => (
                 <li key={l}>
                   <a href={h} className="hover:text-foreground">
