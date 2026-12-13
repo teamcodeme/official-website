@@ -18,23 +18,23 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       {
-        title: "Team CodeMe — Software Development & Digital Marketing Company in Sri Lanka",
+        title: "Team CodeMe — Software Development & Digital Solutions Company in Sri Lanka",
       },
       {
         name: "description",
         content:
-          "Team CodeMe builds modern websites, custom web applications, AI automation, SEO-friendly websites, and digital marketing campaigns for startups and growing businesses in Sri Lanka.",
+          "Team CodeMe is a Sri Lankan software development and digital solutions company building websites, custom web applications, business software, automation, AI tools, e-commerce and digital marketing for startups and SMEs.",
       },
       {
         name: "keywords",
         content:
-          "software development company Sri Lanka, website development services, custom web application development, digital marketing services, SEO-friendly websites, AI automation solutions, business automation systems, startup technology solutions, Team CodeMe software company",
+          "software development company Sri Lanka, website development services, custom web application development, digital marketing services, SEO-friendly websites, AI automation solutions, business automation systems, custom business software, CRM and ERP development, e-commerce development, startup technology solutions, Team CodeMe software company",
       },
-      { property: "og:title", content: "Team CodeMe — Premium Software & Digital Marketing" },
+      { property: "og:title", content: "Team CodeMe — Software & Digital Solutions" },
       {
         property: "og:description",
         content:
-          "We build websites, web apps, AI tools, and marketing campaigns that help businesses scale.",
+          "Websites, custom software, automation, AI tools and digital growth services for startups and SMEs.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -46,11 +46,16 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "Organization",
           name: "Team CodeMe",
-          url: "https://teamcodeme.com",
+          url: "https://www.teamcodeme.com",
+          email: "teamcodeme.lk@gmail.com",
+          founder: [
+            { "@type": "Person", name: "Mahdiya S" },
+            { "@type": "Person", name: "Abdulla" },
+          ],
           description:
-            "Modern software development and digital marketing company building websites, web apps, AI tools, and marketing systems.",
+            "Sri Lankan software development and digital solutions company delivering websites, custom web applications, business automation, AI tools, e-commerce, branding, SEO and digital marketing.",
           areaServed: "Worldwide",
-          address: { "@type": "PostalAddress", addressLocality: "Colombo", addressCountry: "LK" },
+          address: { "@type": "PostalAddress", addressCountry: "LK" },
         }),
       },
     ],
@@ -60,7 +65,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <main className="relative min-h-screen">
+    <main className="relative min-h-screen overflow-x-clip">
       <AnimatedBackground />
       <Navbar />
       <Hero />

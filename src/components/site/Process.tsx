@@ -3,12 +3,36 @@ import { Compass, ClipboardList, Palette, Code2, Rocket, RefreshCcw } from "luci
 import { SectionHeader } from "./Section";
 
 const steps = [
-  { icon: Compass, title: "Discover", desc: "We learn your business goals, audience, and success metrics." },
-  { icon: ClipboardList, title: "Plan", desc: "Information architecture, user flows, and a delivery roadmap." },
-  { icon: Palette, title: "Design", desc: "Premium UI/UX prototypes ready for stakeholder sign-off." },
-  { icon: Code2, title: "Develop", desc: "Clean, scalable code with rigorous QA and testing." },
-  { icon: Rocket, title: "Launch", desc: "Production deploy with SEO, analytics, and performance tuning." },
-  { icon: RefreshCcw, title: "Support", desc: "Ongoing improvements, feature releases, and technical care." },
+  {
+    icon: Compass,
+    title: "Discover",
+    desc: "Understand your business, users, constraints, risks, budget and success measures.",
+  },
+  {
+    icon: ClipboardList,
+    title: "Plan",
+    desc: "Define scope, priorities, user flows, architecture, delivery phases and acceptance criteria.",
+  },
+  {
+    icon: Palette,
+    title: "Design",
+    desc: "Wireframes, prototypes and interface designs for your review and approval.",
+  },
+  {
+    icon: Code2,
+    title: "Develop",
+    desc: "Build in iterations with demos, testing and documented change control.",
+  },
+  {
+    icon: Rocket,
+    title: "Launch",
+    desc: "Deploy, configure analytics, hand over and verify production readiness.",
+  },
+  {
+    icon: RefreshCcw,
+    title: "Support",
+    desc: "Monitor, fix defects, maintain and plan the next improvements.",
+  },
 ];
 
 export function Process() {
@@ -17,25 +41,34 @@ export function Process() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeader
           eyebrow="How we work"
-          title={<>A proven <span className="text-gradient-brand">six-step process</span></>}
-          description="Transparent, predictable, and built to ship — with you involved at every stage."
+          title={
+            <>
+              A clear <span className="text-gradient-brand">six-step process</span>
+            </>
+          }
+          description="Transparent and phased, with your approval at each checkpoint."
         />
 
         <div className="relative mt-20">
           {/* Connector line */}
           <div
             className="pointer-events-none absolute left-0 right-0 top-7 hidden h-px lg:block"
-            style={{ background: "linear-gradient(to right, transparent, oklch(0.72 0.18 220 / 0.5), oklch(0.78 0.20 155 / 0.5), transparent)" }}
+            style={{
+              background:
+                "linear-gradient(to right, transparent, oklch(0.72 0.18 220 / 0.5), oklch(0.78 0.20 155 / 0.5), transparent)",
+            }}
           />
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-6">
             {steps.map((s, i) => (
               <motion.div
                 key={s.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 24, rotateY: -80 }}
+                whileInView={{ opacity: 1, y: 0, rotateY: 0 }}
+                whileHover={{ rotateY: 12, rotateX: -8, scale: 1.04 }}
+                style={{ transformPerspective: 800 }}
                 viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
+                transition={{ duration: 0.7, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
                 className="relative text-center"
               >
                 <div className="relative mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-brand-cyan/30 bg-surface text-brand-cyan shadow-glow-blue">
