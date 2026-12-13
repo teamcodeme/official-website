@@ -65,7 +65,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <main className="relative min-h-screen">
+    <main className="relative min-h-screen overflow-x-clip">
       <AnimatedBackground />
       <Navbar />
       <Hero />

@@ -63,10 +63,12 @@ export function Process() {
             {steps.map((s, i) => (
               <motion.div
                 key={s.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 24, rotateY: -80 }}
+                whileInView={{ opacity: 1, y: 0, rotateY: 0 }}
+                whileHover={{ rotateY: 12, rotateX: -8, scale: 1.04 }}
+                style={{ transformPerspective: 800 }}
                 viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
+                transition={{ duration: 0.7, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
                 className="relative text-center"
               >
                 <div className="relative mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-brand-cyan/30 bg-surface text-brand-cyan shadow-glow-blue">

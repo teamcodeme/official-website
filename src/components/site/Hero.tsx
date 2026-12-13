@@ -1,5 +1,19 @@
-import { motion } from "framer-motion";
-import { ArrowRight, Sparkles, Code2, Zap, TrendingUp, Globe2, Bot, Search } from "lucide-react";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import type { PointerEvent } from "react";
+import {
+  ArrowRight,
+  Sparkles,
+  Code2,
+  TrendingUp,
+  Bot,
+  Search,
+  Globe,
+  Layers,
+  Workflow,
+  ShoppingCart,
+  ShieldCheck,
+  Check,
+} from "lucide-react";
 
 const badges = [
   { icon: Code2, label: "Web & Custom Software" },
@@ -28,7 +42,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl"
+            className="mt-6 font-display text-[2.1rem] font-bold leading-[1.08] tracking-tight min-[400px]:text-4xl sm:text-5xl lg:text-6xl xl:text-7xl"
           >
             We Build Digital <span className="text-gradient-brand">Products</span> That Help
             Businesses Grow
@@ -92,136 +106,208 @@ export function Hero() {
   );
 }
 
+const cubeFaces = [
+  { icon: Globe, t: "rotateY(0deg)" },
+  { icon: Layers, t: "rotateY(90deg)" },
+  { icon: Workflow, t: "rotateY(180deg)" },
+  { icon: Bot, t: "rotateY(-90deg)" },
+  { icon: ShoppingCart, t: "rotateX(90deg)" },
+  { icon: Search, t: "rotateX(-90deg)" },
+];
+
+const roadmap = ["Discover", "Plan", "Design", "Develop", "Launch", "Support"];
+
+function ServiceCube() {
+  const reduce = useReducedMotion();
+  return (
+    <div className="h-16 w-16 sm:h-20 sm:w-20" style={{ perspective: 600 }}>
+      <motion.div
+        className="relative h-full w-full [--half:2rem] sm:[--half:2.5rem]"
+        style={{ transformStyle: "preserve-3d" }}
+        animate={reduce ? undefined : { rotateX: [-20, 340], rotateY: [0, 360] }}
+        transition={{ duration: 16, repeat: Infinity, ease: "linear" }}
+      >
+        {cubeFaces.map(({ icon: Icon, t }) => (
+          <div
+            key={t}
+            className="absolute inset-0 flex items-center justify-center rounded-xl border border-brand-cyan/40 bg-gradient-to-br from-brand-cyan/25 to-brand-green/15 text-brand-cyan backdrop-blur"
+            style={{
+              transform: `${t} translateZ(var(--half))`,
+              backfaceVisibility: "hidden",
+              boxShadow: "inset 0 0 24px oklch(0.72 0.18 220 / 0.35)",
+            }}
+          >
+            <Icon className="h-6 w-6 sm:h-8 sm:w-8" strokeWidth={1.5} />
+          </div>
+        ))}
+      </motion.div>
+    </div>
+  );
+}
+
 function HeroVisual() {
+  const reduce = useReducedMotion();
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const rotY = useSpring(useTransform(mx, [-0.5, 0.5], [-10, 10]), { stiffness: 90, damping: 20 });
+  const rotX = useSpring(useTransform(my, [-0.5, 0.5], [8, -8]), { stiffness: 90, damping: 20 });
+
+  const onMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (reduce || e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    mx.set((e.clientX - r.left) / r.width - 0.5);
+    my.set((e.clientY - r.top) / r.height - 0.5);
+  };
+  const onLeave = () => {
+    mx.set(0);
+    my.set(0);
+  };
+
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
+      initial={{ opacity: 0, scale: 0.9, rotateY: -20 }}
+      animate={{ opacity: 1, scale: 1, rotateY: 0 }}
       transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }}
-      className="relative mx-auto h-[460px] w-full max-w-[560px]"
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
+      className="relative mx-auto h-[400px] w-full max-w-[560px] sm:h-[480px]"
       style={{ perspective: 1200 }}
+      aria-hidden
     >
-      {/* Glow halo */}
-      <div
-        className="absolute inset-0 -z-10 rounded-full opacity-60 blur-3xl"
-        style={{ background: "var(--gradient-brand)" }}
-      />
-
-      {/* Floating orb */}
       <motion.div
-        className="absolute right-6 top-2 h-24 w-24 rounded-full"
-        style={{
-          background:
-            "radial-gradient(circle at 30% 30%, oklch(0.85 0.18 210), oklch(0.45 0.18 250))",
-          boxShadow: "0 0 60px oklch(0.72 0.18 220 / 0.7)",
-        }}
-        animate={{ y: [0, -16, 0], rotate: [0, 8, 0] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-      />
-
-      {/* Main dashboard card */}
-      <motion.div
-        className="glass-strong absolute left-1/2 top-1/2 w-[88%] -translate-x-1/2 -translate-y-1/2 rounded-2xl p-5 shadow-elevated"
-        animate={{ rotateX: [2, -2, 2], rotateY: [-3, 3, -3] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        style={{ transformStyle: "preserve-3d" }}
+        className="absolute inset-0"
+        style={{ rotateX: rotX, rotateY: rotY, transformStyle: "preserve-3d" }}
       >
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="h-2.5 w-2.5 rounded-full bg-destructive/70" />
-            <div className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
-            <div className="h-2.5 w-2.5 rounded-full bg-brand-green/80" />
-          </div>
-          <div className="text-[10px] font-mono text-muted-foreground">teamcodeme.app</div>
-        </div>
+        {/* Glow halo */}
+        <div
+          className="absolute inset-6 -z-10 rounded-full opacity-50 blur-3xl"
+          style={{ background: "var(--gradient-brand)", transform: "translateZ(-80px)" }}
+        />
 
-        <div className="mt-5 grid grid-cols-3 gap-3">
-          {[
-            { label: "Revenue", value: "$48.2K", up: "+24%" },
-            { label: "Users", value: "12,480", up: "+18%" },
-            { label: "Convert", value: "5.4%", up: "+9%" },
-          ].map((s, i) => (
+        {/* Orbit rings */}
+        {[0, 1].map((i) => (
+          <motion.div
+            key={i}
+            className="absolute left-1/2 top-1/2 rounded-full border border-brand-cyan/25"
+            style={{
+              width: i ? "92%" : "74%",
+              aspectRatio: "1",
+              x: "-50%",
+              y: "-50%",
+              rotateX: 72,
+              transformStyle: "preserve-3d",
+            }}
+            animate={reduce ? undefined : { rotateZ: i ? [360, 0] : [0, 360] }}
+            transition={{ duration: i ? 30 : 22, repeat: Infinity, ease: "linear" }}
+          >
+            <span className="absolute -top-1.5 left-1/2 h-3 w-3 rounded-full bg-brand-green shadow-[0_0_18px_oklch(0.78_0.20_155)]" />
+          </motion.div>
+        ))}
+
+        {/* Rotating service cube */}
+        <motion.div
+          className="absolute right-4 top-0 sm:right-6"
+          style={{ translateZ: 90 }}
+          animate={reduce ? undefined : { y: [0, -14, 0] }}
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <ServiceCube />
+        </motion.div>
+
+        {/* Main roadmap card */}
+        <div
+          className="glass-strong absolute left-1/2 top-1/2 w-[86%] rounded-2xl p-4 shadow-elevated sm:w-[80%] sm:p-5"
+          style={{
+            transform: "translate(-50%, -50%) translateZ(40px)",
+            transformStyle: "preserve-3d",
+          }}
+        >
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <div className="h-2.5 w-2.5 rounded-full bg-destructive/70" />
+              <div className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
+              <div className="h-2.5 w-2.5 rounded-full bg-brand-green/80" />
+            </div>
+            <div className="font-mono text-[10px] text-muted-foreground">your-project.plan</div>
+          </div>
+
+          <div className="mt-4 font-display text-sm font-semibold sm:text-base">
+            Your project roadmap
+          </div>
+          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-secondary">
             <motion.div
-              key={s.label}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 + i * 0.1 }}
-              className="rounded-xl border border-border bg-surface/70 p-3"
-            >
-              <div className="text-[10px] uppercase text-muted-foreground">{s.label}</div>
-              <div className="mt-1 font-display text-base font-bold">{s.value}</div>
-              <div className="text-[10px] text-brand-green">{s.up}</div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Chart */}
-        <div className="mt-4 rounded-xl border border-border bg-surface/70 p-3">
-          <div className="mb-2 flex items-center justify-between">
-            <div className="text-xs font-semibold">Performance</div>
-            <Zap className="h-3.5 w-3.5 text-brand-green" />
+              className="h-full rounded-full bg-gradient-to-r from-brand-cyan to-brand-green"
+              initial={{ width: "0%" }}
+              animate={{ width: "66%" }}
+              transition={{ duration: 2, delay: 0.8, ease: "easeOut" }}
+            />
           </div>
-          <svg viewBox="0 0 300 90" className="h-24 w-full">
-            <defs>
-              <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="oklch(0.78 0.20 155)" stopOpacity="0.5" />
-                <stop offset="100%" stopColor="oklch(0.78 0.20 155)" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="chartLine" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="oklch(0.72 0.18 220)" />
-                <stop offset="100%" stopColor="oklch(0.78 0.20 155)" />
-              </linearGradient>
-            </defs>
-            <motion.path
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 2, delay: 0.8 }}
-              d="M0,70 C30,60 50,40 80,45 C110,50 130,20 160,25 C190,30 210,55 240,40 C270,28 285,15 300,18"
-              stroke="url(#chartLine)"
-              strokeWidth="2.5"
-              fill="none"
-            />
-            <motion.path
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 1.6 }}
-              d="M0,70 C30,60 50,40 80,45 C110,50 130,20 160,25 C190,30 210,55 240,40 C270,28 285,15 300,18 L300,90 L0,90 Z"
-              fill="url(#chartFill)"
-            />
-          </svg>
-        </div>
-      </motion.div>
 
-      {/* Floating code panel */}
-      <motion.div
-        className="glass absolute -left-4 bottom-8 w-44 rounded-xl p-3 font-mono text-[10px] shadow-card sm:-left-8"
-        animate={{ y: [0, -12, 0] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <div className="text-brand-green">{"<TeamCodeMe />"}</div>
-        <div className="mt-1 text-muted-foreground">
-          <span className="text-brand-cyan">const</span> growth ={" "}
-          <span className="text-brand-green">"10x"</span>;
+          <ol className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {roadmap.map((step, i) => {
+              const done = i < 4;
+              return (
+                <motion.li
+                  key={step}
+                  initial={{ opacity: 0, rotateX: -60 }}
+                  animate={{ opacity: 1, rotateX: 0 }}
+                  transition={{ delay: 0.7 + i * 0.12, duration: 0.5 }}
+                  className={`flex items-center gap-2 rounded-lg border px-2.5 py-2 text-[11px] sm:text-xs ${
+                    done
+                      ? "border-brand-green/30 bg-brand-green/10 text-foreground"
+                      : "border-border bg-surface/70 text-muted-foreground"
+                  }`}
+                  style={{ transformPerspective: 600 }}
+                >
+                  <span
+                    className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${
+                      done ? "bg-brand-green text-primary-foreground" : "border border-border"
+                    }`}
+                  >
+                    {done && <Check className="h-3 w-3" strokeWidth={3} />}
+                  </span>
+                  {step}
+                </motion.li>
+              );
+            })}
+          </ol>
         </div>
-        <div className="text-muted-foreground">
-          <span className="text-brand-cyan">launch</span>(
-          <span className="text-brand-green">"now"</span>);
-        </div>
-      </motion.div>
 
-      {/* Floating badge */}
-      <motion.div
-        className="glass absolute -right-2 bottom-20 flex items-center gap-2 rounded-xl px-3 py-2 shadow-card sm:-right-6"
-        animate={{ y: [0, 14, 0] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <div className="rounded-lg bg-brand-green/20 p-1.5">
-          <Globe2 className="h-4 w-4 text-brand-green" />
-        </div>
-        <div>
-          <div className="text-[10px] text-muted-foreground">SEO Score</div>
-          <div className="font-display text-sm font-bold text-brand-green">98 / 100</div>
-        </div>
+        {/* Floating code panel */}
+        <motion.div
+          className="glass absolute bottom-2 left-3 w-40 sm:w-44 rounded-xl p-3 font-mono text-[10px] shadow-card sm:-left-6 sm:bottom-6"
+          style={{ translateZ: 110 }}
+          animate={reduce ? undefined : { y: [0, -12, 0] }}
+          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <div className="text-brand-green">{"<TeamCodeMe />"}</div>
+          <div className="mt-1 text-muted-foreground">
+            <span className="text-brand-cyan">const</span> idea ={" "}
+            <span className="text-brand-green">"yours"</span>;
+          </div>
+          <div className="text-muted-foreground">
+            <span className="text-brand-cyan">build</span>(idea).
+            <span className="text-brand-cyan">launch</span>();
+          </div>
+        </motion.div>
+
+        {/* Floating badge */}
+        <motion.div
+          className="glass absolute bottom-16 right-4 flex items-center gap-2 rounded-xl px-3 py-2 shadow-card sm:-right-4 sm:bottom-24"
+          style={{ translateZ: 140 }}
+          animate={reduce ? undefined : { y: [0, 14, 0] }}
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <div className="rounded-lg bg-brand-green/20 p-1.5">
+            <ShieldCheck className="h-4 w-4 text-brand-green" />
+          </div>
+          <div>
+            <div className="text-[10px] text-muted-foreground">Built to be</div>
+            <div className="font-display text-xs font-bold text-brand-green sm:text-sm">
+              Secure · Responsive
+            </div>
+          </div>
+        </motion.div>
       </motion.div>
     </motion.div>
   );

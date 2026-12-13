@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { ShieldCheck, Sparkles, Gauge, Layers3, Target, Wallet, LifeBuoy } from "lucide-react";
 import { SectionHeader } from "./Section";
+import { TiltCard } from "./three-d/TiltCard";
+import { reveal3d } from "./three-d/reveal3d";
 
 const reasons = [
   {
@@ -55,21 +57,19 @@ export function WhyChooseUs() {
 
         <div className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {reasons.map((r, i) => (
-            <motion.div
-              key={r.title}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: (i % 3) * 0.07 }}
-              className="flex items-start gap-4 rounded-2xl border border-border bg-surface/50 p-5 backdrop-blur transition-colors hover:border-brand-green/40"
-            >
-              <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-green/20 to-brand-cyan/10 text-brand-green">
-                <r.icon className="h-5 w-5" strokeWidth={1.7} />
-              </div>
-              <div>
-                <h3 className="font-display text-base font-semibold">{r.title}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{r.desc}</p>
-              </div>
+            <motion.div key={r.title} {...reveal3d((i % 3) * 0.07)} className="h-full">
+              <TiltCard
+                max={8}
+                className="flex items-start gap-4 rounded-2xl border border-border bg-surface/50 p-5 backdrop-blur transition-colors hover:border-brand-green/40"
+              >
+                <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-green/20 to-brand-cyan/10 text-brand-green">
+                  <r.icon className="h-5 w-5" strokeWidth={1.7} />
+                </div>
+                <div>
+                  <h3 className="font-display text-base font-semibold">{r.title}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">{r.desc}</p>
+                </div>
+              </TiltCard>
             </motion.div>
           ))}
         </div>

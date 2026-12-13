@@ -10,6 +10,8 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { SectionHeader } from "./Section";
+import { TiltCard } from "./three-d/TiltCard";
+import { reveal3d } from "./three-d/reveal3d";
 
 const items = [
   {
@@ -65,23 +67,21 @@ export function WhatWeBuild() {
 
         <div className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((it, i) => (
-            <motion.div
-              key={it.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: (i % 3) * 0.08 }}
-              className="group relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-surface/80 to-surface/40 p-6 backdrop-blur"
-            >
-              <div className="flex items-start justify-between">
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-cyan/10 text-brand-cyan">
-                  <it.icon className="h-5 w-5" strokeWidth={1.7} />
+            <motion.div key={it.title} {...reveal3d((i % 3) * 0.08)} className="h-full">
+              <TiltCard
+                max={10}
+                className="group relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-surface/80 to-surface/40 p-6 backdrop-blur"
+              >
+                <div className="flex items-start justify-between">
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-cyan/10 text-brand-cyan">
+                    <it.icon className="h-5 w-5" strokeWidth={1.7} />
+                  </div>
+                  <ArrowUpRight className="h-5 w-5 text-muted-foreground transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-brand-green" />
                 </div>
-                <ArrowUpRight className="h-5 w-5 text-muted-foreground transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-brand-green" />
-              </div>
-              <h3 className="mt-5 font-display text-lg font-semibold">{it.title}</h3>
+                <h3 className="mt-5 font-display text-lg font-semibold">{it.title}</h3>
 
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{it.note}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{it.note}</p>
+              </TiltCard>
             </motion.div>
           ))}
         </div>

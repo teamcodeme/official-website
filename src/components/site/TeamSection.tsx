@@ -1,4 +1,6 @@
 import { motion } from "framer-motion";
+import { TiltCard } from "./three-d/TiltCard";
+import { reveal3d } from "./three-d/reveal3d";
 import { ArrowUpRight, AtSign, ExternalLink, Mail, MessageCircle, Share2 } from "lucide-react";
 import { socialLinks } from "@/data/contact";
 
@@ -88,75 +90,81 @@ export function TeamSection() {
           </h2>
           <div className="mx-auto mt-5 h-1 w-20 rounded-full bg-gradient-to-r from-brand-cyan to-brand-green shadow-[0_0_28px_oklch(0.72_0.18_220_/_0.45)]" />
           <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-            Connect with Team CodeMe for software development, web design, automation, branding,
-            and digital marketing services.
+            Talk directly to the founders about software development, automation, AI tools,
+            e-commerce, branding and digital marketing. We work remote-first, with physical meetings
+            by arrangement.
           </p>
+          <a
+            href="mailto:teamcodeme.lk@gmail.com"
+            className="mt-5 inline-flex items-center gap-2 rounded-full border border-brand-green/30 bg-brand-green/10 px-4 py-2 text-sm font-semibold text-brand-green transition-colors hover:bg-brand-green/20"
+          >
+            <Mail className="h-4 w-4" />
+            General enquiries: teamcodeme.lk@gmail.com
+          </a>
         </motion.div>
 
         <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-stretch">
           {teamMembers.map((member, index) => (
-            <motion.article
-              key={member.name}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.55, delay: index * 0.08 }}
-              whileHover={{ y: -6 }}
-              className="glass group relative flex h-full flex-col overflow-hidden rounded-3xl p-6 shadow-card transition-all duration-300 hover:border-brand-cyan/40 hover:shadow-[0_26px_80px_-42px_oklch(0.72_0.18_220_/_0.8)] sm:p-8"
-            >
-              <div className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-brand-cyan/70 to-transparent" />
-              <div className="absolute -right-12 -top-12 h-36 w-36 rounded-full bg-brand-cyan/20 blur-3xl transition-opacity group-hover:opacity-90" />
-              <div className="absolute -bottom-16 left-8 h-40 w-40 rounded-full bg-brand-green/10 blur-3xl" />
+            <motion.div key={member.name} {...reveal3d(index * 0.08)} className="h-full">
+              <TiltCard
+                as="article"
+                max={6}
+                className="glass group relative flex h-full flex-col overflow-hidden rounded-3xl p-6 shadow-card transition-all duration-300 hover:border-brand-cyan/40 hover:shadow-[0_26px_80px_-42px_oklch(0.72_0.18_220_/_0.8)] sm:p-8"
+              >
+                <div className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-brand-cyan/70 to-transparent" />
+                <div className="absolute -right-12 -top-12 h-36 w-36 rounded-full bg-brand-cyan/20 blur-3xl transition-opacity group-hover:opacity-90" />
+                <div className="absolute -bottom-16 left-8 h-40 w-40 rounded-full bg-brand-green/10 blur-3xl" />
 
-              <div className="relative flex flex-col gap-6">
-                <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:text-left">
-                  <div
-                    className={`relative flex h-24 w-24 shrink-0 items-center justify-center rounded-3xl bg-gradient-to-br ${member.avatarClass} text-3xl font-bold text-white shadow-[0_22px_70px_-24px_oklch(0.72_0.18_220_/_0.95)] sm:h-28 sm:w-28 sm:text-4xl`}
-                  >
-                    <span className="absolute inset-0 rounded-3xl border border-brand-cyan/35" />
-                    <span className="absolute inset-2 rounded-2xl bg-white/10 blur-sm" />
-                    <span className="relative">{member.initials}</span>
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="font-display text-2xl font-bold text-foreground sm:text-3xl">
-                      {member.name}
-                    </h3>
-                    <p className="mt-2 text-sm font-semibold text-brand-green sm:text-base">
-                      {member.role}
-                    </p>
-                    <p className="mt-2 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
-                      {member.subtitle}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="grid flex-1 grid-cols-1 gap-3">
-                  {member.contacts.map((contact) => (
-                    <a
-                      key={contact.label}
-                      href={contact.href}
-                      title={contact.value}
-                      target={contact.external ? "_blank" : undefined}
-                      rel={contact.external ? "noopener noreferrer" : undefined}
-                      className="group/action flex min-w-0 items-center gap-4 rounded-2xl border border-white/10 bg-white/5 px-4 py-4 text-left backdrop-blur transition-all hover:-translate-y-0.5 hover:border-brand-cyan/40 hover:bg-brand-cyan/5 hover:shadow-[0_18px_48px_-30px_oklch(0.72_0.18_220_/_0.85)] sm:px-5"
+                <div className="relative flex flex-col gap-6">
+                  <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:text-left">
+                    <div
+                      className={`relative flex h-24 w-24 shrink-0 items-center justify-center rounded-3xl bg-gradient-to-br ${member.avatarClass} text-3xl font-bold text-white shadow-[0_22px_70px_-24px_oklch(0.72_0.18_220_/_0.95)] sm:h-28 sm:w-28 sm:text-4xl`}
                     >
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-brand-cyan/20 bg-brand-cyan/10 text-brand-cyan transition-colors group-hover/action:border-brand-green/40 group-hover/action:bg-brand-green/15 group-hover/action:text-brand-green">
-                        <contact.icon className="h-5 w-5" />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                          {contact.label}
+                      <span className="absolute inset-0 rounded-3xl border border-brand-cyan/35" />
+                      <span className="absolute inset-2 rounded-2xl bg-white/10 blur-sm" />
+                      <span className="relative">{member.initials}</span>
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="font-display text-2xl font-bold text-foreground sm:text-3xl">
+                        {member.name}
+                      </h3>
+                      <p className="mt-2 text-sm font-semibold text-brand-green sm:text-base">
+                        {member.role}
+                      </p>
+                      <p className="mt-2 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+                        {member.subtitle}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="grid flex-1 grid-cols-1 gap-3">
+                    {member.contacts.map((contact) => (
+                      <a
+                        key={contact.label}
+                        href={contact.href}
+                        title={contact.value}
+                        target={contact.external ? "_blank" : undefined}
+                        rel={contact.external ? "noopener noreferrer" : undefined}
+                        className="group/action flex min-w-0 items-center gap-4 rounded-2xl border border-white/10 bg-white/5 px-4 py-4 text-left backdrop-blur transition-all hover:-translate-y-0.5 hover:border-brand-cyan/40 hover:bg-brand-cyan/5 hover:shadow-[0_18px_48px_-30px_oklch(0.72_0.18_220_/_0.85)] sm:px-5"
+                      >
+                        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-brand-cyan/20 bg-brand-cyan/10 text-brand-cyan transition-colors group-hover/action:border-brand-green/40 group-hover/action:bg-brand-green/15 group-hover/action:text-brand-green">
+                          <contact.icon className="h-5 w-5" />
                         </span>
-                        <span className="mt-1 block max-w-full truncate text-sm font-semibold text-foreground sm:text-base">
-                          {contact.value}
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                            {contact.label}
+                          </span>
+                          <span className="mt-1 block max-w-full truncate text-sm font-semibold text-foreground sm:text-base">
+                            {contact.value}
+                          </span>
                         </span>
-                      </span>
-                      <ArrowUpRight className="h-5 w-5 shrink-0 text-muted-foreground transition-all group-hover/action:-translate-y-0.5 group-hover/action:translate-x-0.5 group-hover/action:text-brand-green" />
-                    </a>
-                  ))}
+                        <ArrowUpRight className="h-5 w-5 shrink-0 text-muted-foreground transition-all group-hover/action:-translate-y-0.5 group-hover/action:translate-x-0.5 group-hover/action:text-brand-green" />
+                      </a>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            </motion.article>
+              </TiltCard>
+            </motion.div>
           ))}
         </div>
 

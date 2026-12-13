@@ -25,12 +25,15 @@ type FormValues = z.infer<typeof schema>;
 const services = [
   "Website Development",
   "Web Application",
-  "Mobile App UI/UX",
+  "Custom Business Software",
   "Business Automation",
   "AI Tools / Chatbot",
-  "SEO & Digital Marketing",
-  "Branding",
+  "Mobile App UI/UX & Development",
   "E-commerce",
+  "SEO & Digital Marketing",
+  "Branding & Social Media",
+  "Maintenance & Support",
+  "Not sure yet",
 ];
 
 const budgets = ["Under $1,000", "$1,000 – $5,000", "$5,000 – $15,000", "$15,000+"];
