@@ -20,12 +20,12 @@ export function CTABanner() {
           <div className="absolute inset-0 bg-grid opacity-20" />
           <div className="relative">
             <h2 className="mx-auto max-w-3xl font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-              Have an idea?{" "}
-              <span className="text-gradient-brand">Let's build it</span> into a powerful digital product.
+              Have an idea? <span className="text-gradient-brand">Let's build it</span> into a
+              powerful digital product.
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">
-              Book a free consultation. We'll review your goals, suggest the best stack, and give
-              you a clear roadmap — no pressure.
+              Book a free consultation. We'll understand your goals, constraints and budget, then
+              recommend a clear, phased plan with defined scope. No pressure.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a

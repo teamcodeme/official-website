@@ -23,8 +23,8 @@ export function Footer() {
               </span>
             </div>
             <p className="mt-4 max-w-md text-sm text-muted-foreground">
-              Team CodeMe is a modern software development and digital marketing company helping
-              startups, SMEs, and growing brands launch, automate, and scale online.
+              Team CodeMe is a Sri Lankan software development and digital solutions company helping
+              startups, SMEs and growing organisations modernise, automate and grow.
             </p>
             <div className="mt-6 flex gap-2">
               {footerSocials.map(({ icon: Icon, label, href }) => (
@@ -46,12 +46,13 @@ export function Footer() {
             <h4 className="font-display text-sm font-semibold">Services</h4>
             <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
               {[
-                "Web Development",
-                "Web Apps",
-                "AI Automation",
-                "SEO",
-                "Branding",
+                "Website Development",
+                "Web Applications",
+                "Custom Business Software",
+                "Automation & AI",
                 "E-commerce",
+                "SEO & Marketing",
+                "Maintenance & Support",
               ].map((l) => (
                 <li key={l}>
                   <a href="#services" className="hover:text-foreground">
@@ -93,7 +94,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
-          <div>© 2024 Team CodeMe. All rights reserved.</div>
+          <div>© {new Date().getFullYear()} Team CodeMe. All rights reserved.</div>
           <div>Built with passion for businesses that want to grow.</div>
         </div>
       </div>

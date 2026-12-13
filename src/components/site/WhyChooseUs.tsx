@@ -3,13 +3,41 @@ import { ShieldCheck, Sparkles, Gauge, Layers3, Target, Wallet, LifeBuoy } from 
 import { SectionHeader } from "./Section";
 
 const reasons = [
-  { icon: Sparkles, title: "Modern UI / UX", desc: "Interfaces that feel premium and convert." },
-  { icon: Target, title: "SEO-First Development", desc: "Built to rank on Google from day one." },
-  { icon: Layers3, title: "Scalable Architecture", desc: "Grow from 100 to 1M users without rebuilding." },
-  { icon: Gauge, title: "Fast Delivery", desc: "Ship in weeks, not months — without cutting corners." },
-  { icon: ShieldCheck, title: "Business-Focused Strategy", desc: "Every feature mapped to revenue or retention." },
-  { icon: Wallet, title: "Affordable Packages", desc: "Premium quality at startup-friendly pricing." },
-  { icon: LifeBuoy, title: "Support After Launch", desc: "We don't disappear — we keep optimizing." },
+  {
+    icon: Sparkles,
+    title: "One Team, Full Capability",
+    desc: "Software, automation, design and digital growth under one roof.",
+  },
+  {
+    icon: Target,
+    title: "Outcome-Focused Solutions",
+    desc: "Every feature is tied to an operational or business result, not technology for its own sake.",
+  },
+  {
+    icon: Wallet,
+    title: "Flexible Phased Delivery",
+    desc: "Start with what matters most and grow in phases that suit startup and SME budgets.",
+  },
+  {
+    icon: Layers3,
+    title: "Modern, Scalable Engineering",
+    desc: "Reusable architecture and current development practices that grow with your business.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Security & Responsible Data",
+    desc: "Quality, security, maintainability and careful data handling built into every project.",
+  },
+  {
+    icon: Gauge,
+    title: "Clear Checkpoints",
+    desc: "Documented scope, acceptance checkpoints and change control, so there are no surprises.",
+  },
+  {
+    icon: LifeBuoy,
+    title: "Support After Launch",
+    desc: "Maintenance plans, monitoring and continuous improvement once you're live.",
+  },
 ];
 
 export function WhyChooseUs() {
@@ -18,7 +46,11 @@ export function WhyChooseUs() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeader
           eyebrow="Why Team CodeMe"
-          title={<>The partner serious businesses <span className="text-gradient-brand">choose to scale</span></>}
+          title={
+            <>
+              A technology partner for <span className="text-gradient-brand">the long term</span>
+            </>
+          }
         />
 
         <div className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

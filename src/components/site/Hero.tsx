@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Sparkles, Code2, Zap, TrendingUp, Globe2, Bot, Search } from "lucide-react";
 
 const badges = [
-  { icon: Code2, label: "Web Development" },
+  { icon: Code2, label: "Web & Custom Software" },
   { icon: Bot, label: "AI Automation" },
   { icon: Search, label: "SEO" },
   { icon: TrendingUp, label: "Digital Marketing" },
@@ -21,7 +21,7 @@ export function Hero() {
             className="inline-flex items-center gap-2 rounded-full border border-brand-cyan/30 bg-brand-cyan/10 px-4 py-1.5 text-xs font-medium text-brand-cyan"
           >
             <Sparkles className="h-3.5 w-3.5" />
-            Premium digital products, built for growth
+            Software, automation and growth services from Sri Lanka
           </motion.div>
 
           <motion.h1
@@ -40,8 +40,9 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.25 }}
             className="mt-6 max-w-xl text-base text-muted-foreground sm:text-lg"
           >
-            Team CodeMe creates modern websites, web applications, AI automations, branding, and
-            marketing solutions for businesses that want to scale faster.
+            Team CodeMe helps startups, SMEs and growing organisations build websites, custom
+            software, business automation and AI tools, and grow online with branding, SEO and
+            digital marketing.
           </motion.p>
 
           <motion.div

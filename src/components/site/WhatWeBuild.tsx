@@ -1,17 +1,52 @@
 import { motion } from "framer-motion";
 import {
-  LayoutDashboard, CalendarCheck, Users, Briefcase, FileCode, Rocket, Cpu, ArrowUpRight,
+  LayoutDashboard,
+  CalendarCheck,
+  Users,
+  Briefcase,
+  FileCode,
+  Rocket,
+  Cpu,
+  ArrowUpRight,
 } from "lucide-react";
 import { SectionHeader } from "./Section";
 
 const items = [
-  { icon: Users, title: "Client Portals", metric: "+62%", note: "client retention", trend: "up" },
-  { icon: CalendarCheck, title: "Booking Systems", metric: "24/7", note: "automated bookings", trend: "up" },
-  { icon: LayoutDashboard, title: "Admin Dashboards", metric: "10x", note: "faster reporting", trend: "up" },
-  { icon: Briefcase, title: "CRM Systems", metric: "+38%", note: "deal velocity", trend: "up" },
-  { icon: FileCode, title: "Landing Pages", metric: "5.8%", note: "avg conversion", trend: "up" },
-  { icon: Rocket, title: "Marketing Funnels", metric: "3.4x", note: "ROAS uplift", trend: "up" },
-  { icon: Cpu, title: "AI-Powered Tools", metric: "<1s", note: "response time", trend: "up" },
+  {
+    icon: Users,
+    title: "Client Portals",
+    note: "Give customers a secure place to track requests, documents and progress.",
+  },
+  {
+    icon: CalendarCheck,
+    title: "Booking Systems",
+    note: "Online booking, scheduling and reminders that cut back-and-forth messages.",
+  },
+  {
+    icon: LayoutDashboard,
+    title: "Admin Dashboards",
+    note: "Live reports and exports so decisions don't wait for spreadsheets.",
+  },
+  {
+    icon: Briefcase,
+    title: "CRM & ERP Modules",
+    note: "Customer, sales, inventory and approval workflows in one connected system.",
+  },
+  {
+    icon: FileCode,
+    title: "Landing Pages & Websites",
+    note: "Fast, mobile-friendly pages with lead forms, WhatsApp and analytics.",
+  },
+  {
+    icon: Rocket,
+    title: "Commerce & Growth Funnels",
+    note: "Catalogues, checkout and campaign pages built to turn visitors into customers.",
+  },
+  {
+    icon: Cpu,
+    title: "AI-Powered Tools",
+    note: "Assistants, chatbots and document workflows with human handoff built in.",
+  },
 ];
 
 export function WhatWeBuild() {
@@ -20,8 +55,12 @@ export function WhatWeBuild() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeader
           eyebrow="What we build"
-          title={<>Real products. <span className="text-gradient-brand">Real outcomes.</span></>}
-          description="Every product we ship is measured against the metrics that matter — revenue, retention, and time saved."
+          title={
+            <>
+              Systems that <span className="text-gradient-brand">replace manual work</span>
+            </>
+          }
+          description="Built for startups launching a product, SMEs moving off spreadsheets and paper, service businesses chasing more leads, and teams that need a reliable delivery partner without hiring a large in-house team."
         />
 
         <div className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -42,41 +81,11 @@ export function WhatWeBuild() {
               </div>
               <h3 className="mt-5 font-display text-lg font-semibold">{it.title}</h3>
 
-              <div className="mt-5 flex items-end justify-between">
-                <div>
-                  <div className="font-display text-3xl font-bold text-gradient-brand">{it.metric}</div>
-                  <div className="text-xs text-muted-foreground">{it.note}</div>
-                </div>
-                <MiniChart />
-              </div>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{it.note}</p>
             </motion.div>
           ))}
         </div>
       </div>
     </section>
-  );
-}
-
-function MiniChart() {
-  return (
-    <svg viewBox="0 0 100 40" className="h-10 w-24">
-      <defs>
-        <linearGradient id="mini" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="oklch(0.72 0.18 220)" />
-          <stop offset="100%" stopColor="oklch(0.78 0.20 155)" />
-        </linearGradient>
-      </defs>
-      <motion.path
-        initial={{ pathLength: 0 }}
-        whileInView={{ pathLength: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1.4 }}
-        d="M0,32 L15,28 L30,24 L45,20 L60,14 L75,10 L100,4"
-        stroke="url(#mini)"
-        strokeWidth="2"
-        fill="none"
-        strokeLinecap="round"
-      />
-    </svg>
   );
 }
