@@ -3,6 +3,7 @@ import { TiltCard } from "./three-d/TiltCard";
 import { reveal3d } from "./three-d/reveal3d";
 import { ArrowUpRight, AtSign, ExternalLink, Mail, MessageCircle, Share2 } from "lucide-react";
 import { socialLinks } from "@/data/contact";
+import { GitHubIcon, LinkedInIcon } from "./shared/BrandIcons";
 
 const teamMembers = [
   {
@@ -31,6 +32,20 @@ const teamMembers = [
         icon: MessageCircle,
         external: true,
       },
+      {
+        label: "LinkedIn",
+        value: "linkedin.com/in/mahdiya-shurafa",
+        href: "https://www.linkedin.com/in/mahdiya-shurafa/",
+        icon: LinkedInIcon,
+        external: true,
+      },
+      {
+        label: "GitHub",
+        value: "github.com/MS-Official",
+        href: "https://github.com/MS-Official",
+        icon: GitHubIcon,
+        external: true,
+      },
     ],
   },
   {
@@ -53,12 +68,27 @@ const teamMembers = [
         icon: MessageCircle,
         external: true,
       },
+      {
+        label: "LinkedIn",
+        value: "linkedin.com/in/fayyazabdulla",
+        href: "https://www.linkedin.com/in/fayyazabdulla/",
+        icon: LinkedInIcon,
+        external: true,
+      },
+      {
+        label: "GitHub",
+        value: "github.com/FayyazAbdulla",
+        href: "https://github.com/FayyazAbdulla",
+        icon: GitHubIcon,
+        external: true,
+      },
     ],
   },
 ];
 
 const socialItems = [
   { label: "LinkedIn", href: socialLinks.linkedin },
+  { label: "GitHub", href: socialLinks.github },
   { label: "Facebook", href: socialLinks.facebook },
   { label: "Instagram", href: socialLinks.instagram },
   { label: "TikTok", href: socialLinks.tiktok },
@@ -137,7 +167,7 @@ export function TeamSection() {
                     </div>
                   </div>
 
-                  <div className="grid flex-1 grid-cols-1 gap-3">
+                  <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2">
                     {member.contacts.map((contact) => (
                       <a
                         key={contact.label}
