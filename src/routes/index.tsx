@@ -13,32 +13,21 @@ import { TeamSection } from "@/components/site/TeamSection";
 import { CTABanner } from "@/components/site/CTABanner";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL, socialMeta } from "@/data/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      {
-        title: "Team CodeMe — Software Development & Digital Solutions Company in Sri Lanka",
-      },
-      {
-        name: "description",
-        content:
-          "Team CodeMe is a Sri Lankan software development and digital solutions company building websites, custom web applications, business software, automation, AI tools, e-commerce and digital marketing for startups and SMEs.",
-      },
+      { title: SITE_TITLE },
+      { name: "description", content: SITE_DESCRIPTION },
       {
         name: "keywords",
         content:
           "software development company Sri Lanka, website development services, custom web application development, digital marketing services, SEO-friendly websites, AI automation solutions, business automation systems, custom business software, CRM and ERP development, e-commerce development, startup technology solutions, Team CodeMe software company",
       },
-      { property: "og:title", content: "Team CodeMe — Software & Digital Solutions" },
-      {
-        property: "og:description",
-        content:
-          "Websites, custom software, automation, AI tools and digital growth services for startups and SMEs.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      ...socialMeta(),
     ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
     scripts: [
       {
         type: "application/ld+json",
@@ -46,7 +35,8 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "Organization",
           name: "Team CodeMe",
-          url: "https://www.teamcodeme.com",
+          url: SITE_URL,
+          logo: `${SITE_URL}/og-image.jpg`,
           email: "teamcodeme.lk@gmail.com",
           founder: [
             { "@type": "Person", name: "Mahdiya S" },
